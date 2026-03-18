@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0D0D0D;
+    color: #F0EDE6;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .hero {
+    position: relative;
+    background: #0D0D0D;
+    padding: 72px 40px 56px;
+    border-bottom: 0.5px solid #2A2A2A;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #C1410B22 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #C1410B;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #F0EDE6;
+    max-width: 620px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: #E07040;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: #888580;
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  .timer-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 36px;
+    background: #1A1A1A;
+    border: 0.5px solid #2A2A2A;
+    border-radius: 50px;
+    padding: 10px 22px;
+  }
+
+  .timer-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #C1410B;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+
+  .timer-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #C1410B;
+    letter-spacing: 0.03em;
+  }
+
+  .content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .section {
+    padding: 52px 0;
+    border-bottom: 0.5px solid #1E1E1E;
+  }
+
+  .section:last-child {
+    border-bottom: none;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #555450;
+    margin-bottom: 16px;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #F0EDE6;
+    margin-bottom: 20px;
+    line-height: 1.25;
+  }
+
+  .section p {
+    font-size: 16px;
+    font-weight: 300;
+    color: #999690;
+    line-height: 1.85;
+    margin-bottom: 16px;
+  }
+
+  .section p:last-child { margin-bottom: 0; }
+
+  .section p strong {
+    color: #D4CFC8;
+    font-weight: 500;
+  }
+
+  .pull-quote {
+    border-left: 2px solid #C1410B;
+    padding: 4px 0 4px 24px;
+    margin: 32px 0;
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #D4CFC8;
+    line-height: 1.5;
+  }
+
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 28px 0;
+  }
+
+  .method-card {
+    background: #141414;
+    border: 0.5px solid #242424;
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .method-card.full {
+    grid-column: 1 / -1;
+  }
+
+  .method-icon {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #C1410B;
+    margin-bottom: 10px;
+  }
+
+  .method-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #F0EDE6;
+    margin-bottom: 8px;
+  }
+
+  .method-card p {
+    font-size: 14px;
+    font-weight: 300;
+    color: #777470;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .steps-list {
+    margin: 28px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 0.5px solid #1A1A1A;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    min-width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 0.5px solid #2A2A2A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: #C1410B;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: #D4CFC8;
+    margin-bottom: 6px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: #666360;
+    line-height: 1.6;
+  }
+
+  .science-block {
+    background: #111111;
+    border: 0.5px solid #1E1E1E;
+    border-radius: 14px;
+    padding: 28px;
+    margin: 28px 0;
+  }
+
+  .science-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #F0EDE6;
+    margin-bottom: 14px;
+  }
+
+  .science-block p {
+    font-size: 14px;
+    font-weight: 300;
+    color: #6A6560;
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  .result-banner {
+    background: linear-gradient(135deg, #1A0D08, #110A06);
+    border: 0.5px solid #3A1A0A;
+    border-radius: 14px;
+    padding: 32px;
+    margin: 28px 0;
+    text-align: center;
+  }
+
+  .result-banner .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: #E07040;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .result-banner .big-label {
+    font-size: 13px;
+    font-weight: 400;
+    color: #7A5540;
+    letter-spacing: 0.05em;
+  }
+
+  .cta-section {
+    background: #0F0F0F;
+    padding: 52px 32px;
+    text-align: center;
+    border-top: 0.5px solid #1E1E1E;
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #F0EDE6;
+    margin-bottom: 14px;
+  }
+
+  .cta-section p {
+    font-size: 15px;
+    font-weight: 300;
+    color: #666360;
+    max-width: 420px;
+    margin: 0 auto 28px;
+    line-height: 1.7;
+  }
+
+  .tag-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 28px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #3D3D3D;
+    border: 0.5px solid #222;
+    border-radius: 30px;
+    padding: 5px 14px;
+  }
+
+  .divider-word {
+    text-align: center;
+    margin: 0;
+    color: #2A2A2A;
+    font-size: 22px;
+    padding: 20px 0;
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 48px 24px 40px; }
+    .content { padding: 0 20px; }
+    .method-grid { grid-template-columns: 1fr; }
+    .cta-section { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Productivity · Deep Work · Developer Life</div>
+  <h1>I Wasted 3 Hours.<br>Then One <em>Simple Trick</em><br>Fixed Everything.</h1>
+  <p class="hero-sub">The Pomodoro Technique is not productivity theater. It's the closest thing developers have to a superpower — and most of us are ignoring it.</p>
+  <div class="timer-hero">
+    <div class="timer-dot"></div>
+    <span class="timer-text">25:00 — session in progress</span>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="section">
+    <div class="section-label">The Problem</div>
+    <h2>You're Not Lazy. You're Just Scattered.</h2>
+    <p>Last week, I sat at my desk for three hours. I had my IDE open. Coffee on the left. Slack on the right. Twitter in a background tab — "just for a minute."</p>
+    <p>By the end of those three hours? <strong>Not a single bug fixed. Not one feature shipped.</strong> Just a browser history full of articles I didn't really read and a growing guilt that I'd somehow let the entire morning evaporate.</p>
+    <p>Sound familiar? You're not broken. Your brain is simply doing exactly what a human brain does when given no structure — it wanders.</p>
+
+    <div class="pull-quote">
+      <p>"Busyness feels like productivity. But tab-switching and scrolling aren't work — they're the performance of work."</p>
+    </div>
+
+    <p>The real enemy isn't distraction. It's the <strong>illusion of effort</strong> — that background hum of activity that tricks you into thinking you're making progress when you're actually just treading water.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The Method</div>
+    <h2>What Is the Pomodoro Technique?</h2>
+    <p>Developed by Francesco Cirillo in the late 1980s (he named it after a tomato-shaped kitchen timer — <em>pomodoro</em> is Italian for tomato), this method is deceptively simple:</p>
+
+    <div class="method-grid">
+      <div class="method-card">
+        <div class="method-icon">Phase 01</div>
+        <h3>Work — 25 minutes</h3>
+        <p>Singular, undivided focus on one task only. Phone in another room. Notifications off. The door metaphorically closed.</p>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">Phase 02</div>
+        <h3>Break — 5 minutes</h3>
+        <p>Step away completely. Stretch. Breathe. Water. No screens. This isn't a reward — it's mandatory recovery.</p>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">Phase 03</div>
+        <h3>Repeat × 4</h3>
+        <p>Four rounds of work and rest form one full Pomodoro cycle. After the fourth session, take a longer 15–30 minute break.</p>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">Phase 04</div>
+        <h3>Longer rest</h3>
+        <p>After 4 sessions, a 20–30 minute rest resets your cognitive baseline. Your afternoon self will thank your morning self.</p>
+      </div>
+    </div>
+
+    <p>That's it. No app required. No subscription. A kitchen timer and a decision to focus — that's the entire system.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The Science</div>
+    <h2>Why Your Brain Was Never Built for Marathon Focus</h2>
+
+    <div class="science-block">
+      <h3>Attention is a finite resource</h3>
+      <p>Cognitive science has known for decades that the prefrontal cortex — the seat of focused attention — fatigues just like a muscle. Extended concentration without recovery leads to decision fatigue, increased errors, and a quiet drift toward lower-effort activities (hello, social media). The brain isn't malfunctioning. It's protecting itself.</p>
+    </div>
+
+    <p>Studies on ultradian rhythms show that the human brain cycles through periods of high and low alertness roughly every 90–120 minutes. Within those cycles, <strong>focus peaks and dips</strong> in shorter 25–30 minute windows.</p>
+    <p>The Pomodoro Technique aligns with these natural rhythms. Instead of fighting biology, you're working with it. Each 25-minute sprint is short enough to feel achievable, long enough to actually get deep into a problem.</p>
+
+    <div class="result-banner">
+      <div class="big-num">×2.4</div>
+      <div class="big-label">Average increase in task completion when using time-boxed focus sessions</div>
+    </div>
+
+    <p>There's also the <strong>Zeigarnik Effect</strong> at play: your brain remembers incomplete tasks more vividly than completed ones. When you commit to a focused session, that cognitive tension actually pulls your attention toward the work — rather than away from it.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">My Experience</div>
+    <h2>What Happened on My First Session</h2>
+    <p>I set a 25-minute timer. I closed every browser tab except my code editor. I put my phone on the kitchen counter — not on my desk, not face-down, on the <em>kitchen counter</em>.</p>
+    <p>Then I started.</p>
+    <p>By the time the timer rang, I had written a complete JavaScript function — clean, tested, working. A function that had been sitting on my to-do list for three days. <strong>Done in 25 minutes.</strong></p>
+    <p>Nothing magical happened. I didn't enter a flow state. I didn't feel a surge of motivation. I just worked — because the constraint of a timer made "not working" feel more uncomfortable than working.</p>
+
+    <div class="pull-quote">
+      <p>"The timer doesn't create focus. It removes the option of not focusing. That's the whole trick."</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Start Today</div>
+    <h2>How to Run Your First Session in the Next 5 Minutes</h2>
+
+    <div class="steps-list">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-title">Pick exactly one task</div>
+          <div class="step-desc">Not a category ("work on the app"), not a vague idea ("fix the bugs"). One specific, completable task. "Write the validateUser() function." That's a task.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-title">Set a 25-minute timer</div>
+          <div class="step-desc">Phone timer, kitchen timer, online Pomodoro clock — it doesn't matter. What matters is the hard stop. The finitude of 25 minutes is what creates urgency.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-title">Remove your phone from arm's reach</div>
+          <div class="step-desc">Not face-down. Not on silent. Another room. Research consistently shows that a phone's mere presence on a desk reduces available cognitive capacity — even when you don't check it.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div>
+          <div class="step-title">Begin — immediately</div>
+          <div class="step-desc">No preparation rituals. No "getting in the mood." Start the timer and type the first character. Momentum is built from motion, not from waiting to feel ready.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div>
+          <div class="step-title">Log what you finished</div>
+          <div class="step-desc">After each session, write down one sentence about what you completed. This creates a feedback loop your brain finds deeply satisfying — and compounds motivation over days.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cta-section">
+  <h2>Try It This Week</h2>
+  <p>Four sessions a day. Five days. That's twenty focused sprints — each one a chance to prove to yourself that you can work with full intention.</p>
+  <p style="color:#444; font-size:13px; margin-top:16px;">Track what you finish. Watch the evidence accumulate. The method doesn't require belief — just a timer and 25 minutes.</p>
+
+  <div class="tag-row">
+    <span class="tag">#SoftwareEngineering</span>
+    <span class="tag">#WebDevelopment</span>
+    <span class="tag">#ProductivityTips</span>
+    <span class="tag">#DeveloperMindset</span>
+    <span class="tag">#TechCareers</span>
+  </div>
+</div>
+
+</body>
+</html>
